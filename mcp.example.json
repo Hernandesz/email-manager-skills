@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mail-native": {
+      "type": "http",
+      "url": "http://REPLACE_INTERNAL_DNS:8000/mcp",
+      "headers": {
+        "Authorization": "Bearer REPLACE_INTERNAL_TOKEN"
+      }
+    }
+  }
+}

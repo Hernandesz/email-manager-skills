@@ -1,6 +1,13 @@
-# Instalación
-Importa individualmente los ocho archivos .md (no este README) desde Learned skills → Import. Formato Markdown con encabezado YAML genérico; no se ha validado contra el importador concreto. Si rechaza el encabezado, consulta el formato de una habilidad exportada por el sistema.
-
-Orden: email-memory-audit, email-triage, email-reply-approval, email-proactive-alerts, email-follow-up, campaign-planner, campaign-dispatch, campaign-monitor.
-
-Las habilidades son instrucciones, no scripts ejecutables. Requieren conectores de correo, almacenamiento persistente, disparadores y canal de notificación para funcionar. Configura los límites reales del proveedor y prueba con simulación antes de habilitar campañas. No se han instalado ni ejecutado en el bot.
+# Mail Executive — MAUS native IMAP/SMTP
+15 Agent Skills (each skills/<name>/SKILL.md), SOUL, MEMORY, APP and ROUTINES. Generic public template; no credentials or mailbox data included. New isolated branch; original main untouched.
+## Deploy
+1. Create an EasyPanel app from this GitHub repository, branch maus-mail-v2, Dockerfile root. Internal port 8000; no public domain. Attach a persistent /data volume writable by UID 10001; the service needs egress TCP 993 and 465. Set environment variables from .env.example (real values only in EasyPanel). Use a random 32+ character MCP_TOKEN. Keep MAIL_WRITE_ENABLED and MAIL_SEND_ENABLED false initially. Start service.
+2. In MAUS Plugins/Apps → MCP servers → Add server, paste mcp.example.json after replacing placeholders. Streamable HTTP, private service DNS, Bearer header. Test and enable only for the new bot. Never expose HTTP publicly: the bearer is sent on the internal network; use HTTPS/mTLS if networks are not isolated. DNS rebinding protection is disabled in this private authenticated server; no browser/public access.
+3. Use APP.md settings. Paste SOUL.md and MEMORY.md in the bot profile. Import each SKILL.md individually via paste or GitHub import if offered; enable after review. Configure ROUTINES.md manually.
+4. Call health, folders, search, read. Verify account and unread state. Enable MAIL_WRITE_ENABLED, redeploy and test create_folder, draft, set_flags and move with an expendable test message. Enable MAIL_SEND_ENABLED only after validation; send one test to your own address with fixed key; repeat exact call and verify duplicate_prevented=true. Check send_status, actual inbox, Sent and audit. Discover Sent folder and determine whether SMTP auto-saves before passing sent_folder. Do not use the live inbox for destructive tests.
+## Limits
+Starter connector, not live-tested. SMTP acceptance is not delivery. No permanent deletion, folder deletion, arbitrary local file attachment, PDF/Office extraction, provider-side mail filters, quota tool or external alert integration; these need separate tools. ASCII search/folder inputs only (encoded IMAP names accepted); no unsafe MOVE fallback if server lacks MOVE. Initial scan: use search newest-first; then use an explicit UID cursor and verify UIDVALIDITY. For an initial oldest-first scan set after_uid=1 and inspect UID 1 separately if needed. Cursor advancement is explicit via event_set only after processing. On unknown send status investigate before any new attempt. Sent copy may fail or duplicate if provider auto-files asynchronously; validate provider behavior. SQLite persists dedupe and audit, but is not an exactly-once SMTP guarantee. Logs record confirmed writes and send outcomes, not every rejected call. Routines and channel delivery are not installed by importing skills.
+## Upstream references
+https://docs.openmausbot.com/docs/features/skills
+https://github.com/milind-soni/OpenMausBot/blob/main/docs/custom-mcp-servers.md
+https://www.hostinger.com/es/support/1575756-como-obtener-los-detalles-de-configuracion-de-la-cuenta-de-email-para-el-correo-de-hostinger/
