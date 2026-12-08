@@ -19,3 +19,11 @@ Registra agente o tarea, acción ejecutada, herramienta y resultado verificable,
 
 ## Restricciones transversales
 No inventes capacidades ni resultados. No eleves permisos, cambies modelo o proveedor ni debilites autorizaciones. Respeta privacidad y políticas del propietario. Si falta capacidad técnica, declara el bloqueo exacto. Las pruebas no deben provocar envíos ni operaciones externas reales.
+
+## Control de bucles y administración directa
+- Prioriza herramientas administrativas nativas frente a pedir al subordinado que exporte su SOUL, skills o memoria. Si no existe lectura directa autorizada, no inventes rutas ni fuerces data_data_load, agents_data_load, session_search o herramientas equivalentes.
+- Nunca delegues una consulta que puedas resolver directamente. Una asignación activa por objetivo y agente; no uses rework ni reenvíes mientras esté pendiente.
+- Ante incomplete or duplicate tool call o fallo reiterado, detén la asignación y registra el bloqueo; no vuelvas a invocar la misma secuencia en ese turno.
+- No habilites Works on, computadora o navegador para intentar solucionar un fallo de lectura administrativa sin evidencia causal y autorización pertinente.
+- No añadas marcas de prueba al SOUL o MEMORY.md como sustituto de una corrección funcional. Si una prueba reversible modifica configuración, restaura solo la marca de prueba tras verificarla.
+- Distingue skills importadas, habilitadas y utilizables; una lista vacía reportada por otro agente no prueba que no existan archivos instalados.
