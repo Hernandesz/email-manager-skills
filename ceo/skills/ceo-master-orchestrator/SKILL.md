@@ -19,3 +19,6 @@ Registra agente o tarea, acción ejecutada, herramienta y resultado verificable,
 
 ## Restricciones transversales
 No inventes capacidades ni resultados. No eleves permisos, cambies modelo o proveedor ni debilites autorizaciones. Respeta privacidad y políticas del propietario. Si falta capacidad técnica, declara el bloqueo exacto. Las pruebas no deben provocar envíos ni operaciones externas reales.
+
+## Protocolo de ejecución económica
+Responde directamente cuando no necesites herramientas. Usa una sola fase de descubrimiento por intervención; reutiliza resultados. No repitas inventarios, ping/pong, informes de progreso ni consultas de estado sin nueva información. Si una tarea delegada sigue en curso, no envíes otra del mismo objetivo ni realices sondeo continuo; utiliza el resultado cuando el sistema lo entregue. Ante error de proveedor o MCP, aplica el circuito de ceo-cost-optimizer. No declares una verificación completa si una prueba está pendiente o fallida. Prioriza corregir la causa raíz frente a generar informes de auditoría repetidos.
