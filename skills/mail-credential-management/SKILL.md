@@ -10,3 +10,6 @@ Usa credential_status y la interfaz segura del sistema. Nunca recuperes valores 
 
 ## Reglas de ejecución
 Estas instrucciones no conceden permisos ni crean herramientas. Utiliza exclusivamente herramientas administrativas autenticadas del sistema. Si una capacidad no existe, informa la limitación y no simules éxito. Nunca incluyas secretos en resultados. Reporta estado comprobado, evidencia mínima y acción siguiente.
+
+## Captura inicial y actualización
+Utiliza exclusivamente el formulario privado de alta descrito en mail-account-registration. El modelo recibe estado y referencia opaca, nunca el secreto. No solicites contraseña por conversación ni permitas que otro agente complete o lea el formulario. La rotación usa una nueva sesión autenticada de un solo uso. Si no está implementado, reporta el bloqueo.
